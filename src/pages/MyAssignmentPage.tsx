@@ -9,7 +9,6 @@ const MyAssignmentPage: React.FC = () => {
   const [assignment, setAssignment] = useState<Assignment | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [eventId, setEventId] = useState<string | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -22,7 +21,6 @@ const MyAssignmentPage: React.FC = () => {
       
       // First get the current event
       const event = await eventService.getCurrentEvent();
-      setEventId(event.id);
 
       if (event.status !== 'assigned') {
         setError('Assignments have not been completed yet. Please check back later!');
